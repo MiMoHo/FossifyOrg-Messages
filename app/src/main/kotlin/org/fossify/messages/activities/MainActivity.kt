@@ -133,6 +133,13 @@ class MainActivity : SimpleActivity() {
         binding.conversationsProgressBar.setIndicatorColor(properPrimaryColor)
         binding.conversationsProgressBar.trackColor = properPrimaryColor.adjustAlpha(LOWER_ALPHA)
         checkShortcut()
+
+        // Re-run any active search so the results reflect conversations/messages that were
+        // deleted while a thread was open. Without this a stale entry remains visible and
+        // tapping it opens a thread that no longer exists, showing an error (issue #249).
+        if (binding.mainMenu.isSearchOpen && lastSearchedText.length >= 2) {
+            searchTextChanged(lastSearchedText, forceUpdate = true)
+        }
     }
 
     override fun onPause() {
